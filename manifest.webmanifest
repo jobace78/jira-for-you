@@ -1,0 +1,15 @@
+{
+  "name": "Jira for you",
+  "background_color": "#1F1F21",
+  "description": "Your Jira tasks by priority, and which ones are waiting for you",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "192x192", "src": "images/icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "images/icon-512.png", "type": "image/png" },
+    { "purpose": "maskable", "sizes": "512x512", "src": "images/icon-maskable-512.png", "type": "image/png" }
+  ],
+  "lang": "en",
+  "scope": "./",
+  "start_url": "./",
+  "theme_color": "#1F1F21"
+}

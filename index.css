@@ -1,0 +1,409 @@
+/* Colours: design tokens of Atlassian (@atlaskit/tokens, Apache-2.0) */
+:root {
+  --border-brand: #1868DB;
+  --brand: #1868DB;
+  --changes: #BD5B00;
+  --commented: #6B6E76;
+  --danger: #AE2E24;
+  --epic: #BF63F3;
+  --inverse: #FFFFFF;
+  --link: #1868DB;
+  --neutral: #0515240F;
+  --shadow: 0 1px 1px #1E1F2140, 0 0 1px #1E1F214F;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #F8F8F8;
+  --text: #292A2E;
+  --text-subtle: #505258;
+  --text-subtlest: #6B6E76;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border-brand: #669DF1;
+    --brand: #669DF1;
+    --changes: #FCA700;
+    --commented: #96999E;
+    --danger: #FD9891;
+    --inverse: #1F1F21;
+    --link: #669DF1;
+    --neutral: #CECED912;
+    --shadow: 0 1px 1px #01040480, 0 0 1px #01040480;
+    --surface: #1F1F21;
+    --surface-raised: #242528;
+    --surface-sunken: #18191A;
+    --text: #CECFD2;
+    --text-subtle: #A9ABAF;
+    --text-subtlest: #96999E;
+  }
+}
+
+@font-face {
+  font-family: Nunito;
+  font-weight: 700;
+  src: url('fonts/nunito-700.woff2') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font: 14px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
+  padding: 32px;
+}
+
+body:has(#login:not([hidden])) {
+  border: 1px solid var(--text-subtlest);
+  border-radius: 12px;
+  margin: 32px auto;
+  max-width: min(540px, calc(100% - 32px));
+}
+
+body:has(#login:not([hidden])) :is(header, #message) {
+  margin-bottom: 24px;
+}
+
+/* The search box is as wide as the two columns in the middle of the board */
+header {
+  align-items: center;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, calc(50% - 6px)) minmax(max-content, 1fr);
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: Nunito, ui-sans-serif, -apple-system, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+#search {
+  background: var(--surface);
+  border: 1px solid var(--text-subtlest);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  padding: 5px 8px;
+  width: 100%;
+}
+
+#sort {
+  background: var(--neutral);
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-subtle);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  justify-self: end;
+  padding: 6px 12px;
+}
+
+#message {
+  color: var(--text-subtle);
+  margin-bottom: 14px;
+}
+
+#login {
+  display: grid;
+  gap: 24px;
+}
+
+#login button {
+  background: var(--brand);
+  border: 0;
+  border-radius: 6px;
+  color: var(--inverse);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  justify-self: start;
+  padding: 6px 16px;
+}
+
+#login details {
+  margin-top: 8px;
+}
+
+#login input {
+  background: var(--surface);
+  border: 1px solid var(--text-subtlest);
+  border-radius: 6px;
+  color: var(--text);
+  display: block;
+  font: inherit;
+  margin-top: 8px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+#login label {
+  font-weight: 600;
+}
+
+#login section {
+  background: var(--surface-sunken);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 16px;
+}
+
+#login summary {
+  color: var(--link);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* The arrow in versions of Safari that ignore list-style here */
+#login summary::-webkit-details-marker {
+  display: none;
+}
+
+#login ul {
+  padding-left: 20px;
+}
+
+#leave {
+  background: none;
+  border: 0;
+  color: var(--text-subtle);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  margin-top: 20px;
+  padding: 0;
+}
+
+#leave:hover {
+  text-decoration: underline;
+}
+
+.legend {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 6px 16px;
+  margin-top: 20px;
+}
+
+.legend .chip {
+  margin-right: 6px;
+}
+
+.priority {
+  fill: none;
+  height: 12px;
+  margin-right: 5px;
+  stroke: var(--text-subtle);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vertical-align: -2px;
+  width: 12px;
+}
+
+.priority-1,
+.priority-2 {
+  stroke: var(--danger);
+}
+
+.priority-3 {
+  stroke: var(--changes);
+}
+
+.priority-4,
+.priority-5 {
+  stroke: var(--link);
+}
+
+#board {
+  align-items: start;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.column {
+  background: var(--surface-sunken);
+  border-radius: 10px;
+  padding: 11px 11px 3px;
+}
+
+.column h2 {
+  cursor: help;
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.column summary {
+  color: var(--text-subtle);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 2px 8px;
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  padding: 9px 11px;
+}
+
+.card.waits-for-user {
+  border: 2px solid var(--border-brand);
+}
+
+/* The bar floats inside the card, apart from its border */
+.card.epic {
+  padding-left: 20px;
+  position: relative;
+}
+
+.card.epic::before {
+  background: var(--epic);
+  border-radius: 2px;
+  bottom: 9px;
+  content: '';
+  left: 8px;
+  position: absolute;
+  top: 9px;
+  width: 4px;
+}
+
+.card .top {
+  color: var(--text-subtle);
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.card time {
+  white-space: nowrap;
+}
+
+.card time.aging {
+  color: var(--changes);
+  font-weight: 600;
+}
+
+.card time.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.card .state {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.card .own {
+  border: 1px solid var(--border-brand);
+  border-radius: 4px;
+  color: var(--border-brand);
+  font-size: 11px;
+  padding: 0 5px;
+}
+
+.card .turn {
+  background: var(--brand);
+  border-radius: 4px;
+  color: var(--inverse);
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.card .turn.commits {
+  background: var(--commented);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.chip {
+  --chip: var(--text-subtlest);
+  align-items: center;
+  border: 1.5px solid var(--chip);
+  border-radius: 11px;
+  color: var(--text-subtle);
+  display: inline-flex;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  height: 21px;
+  justify-content: center;
+  min-width: 27px;
+  padding: 0 4px;
+}
+
+.chip.commented {
+  --chip: var(--commented);
+  background: var(--chip);
+  color: var(--inverse);
+}
+
+@media (max-width: 1000px) {
+  #board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  #board {
+    grid-template-columns: 1fr;
+  }
+
+  #search {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  header {
+    grid-template-columns: 1fr auto;
+  }
+
+  body {
+    padding: 16px;
+  }
+}

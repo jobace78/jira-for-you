@@ -1,0 +1,18 @@
+*~
+.DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+._*
+Icon?
+Thumbs.db
+
+*.iml
+.claude/settings.local.json
+.envrc
+.idea/
+.openidea/
+.vscode/
+mise.local.toml
+
+### DO NOT MODIFY ABOVE THIS LINE ###

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self' https://api.atlassian.com; font-src 'self'; form-action 'none'; img-src 'self'; manifest-src 'self'; script-src 'self'; style-src 'self'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1F1F21" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira for you</title>
+  <link rel="apple-touch-icon" href="images/icon-maskable-512.png">
+  <link rel="icon" href="images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="images/icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="index.css">
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="priority-1" viewBox="0 0 12 12"><path d="M2 6l4-4 4 4M2 10l4-4 4 4"/></symbol>
+    <symbol id="priority-2" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></symbol>
+    <symbol id="priority-3" viewBox="0 0 12 12"><path d="M2 4h8M2 8h8"/></symbol>
+    <symbol id="priority-4" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></symbol>
+    <symbol id="priority-5" viewBox="0 0 12 12"><path d="M2 2l4 4 4-4M2 6l4 4 4-4"/></symbol>
+    <symbol id="priority-other" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2"/></symbol>
+  </svg>
+  <header>
+    <h1>Jira for you</h1>
+    <input id="search" type="search" autocomplete="off" hidden>
+    <button id="sort" type="button" hidden></button>
+  </header>
+  <p id="message" role="status" hidden></p>
+  <form id="login" hidden>
+    <label><span data-text="email"></span> <input name="email" type="email" autocomplete="username" required></label>
+    <div>
+      <label><span data-text="token"></span> <input name="token" type="password" autocomplete="off" required></label>
+      <details>
+        <summary data-text="tokenHow"></summary>
+        <section>
+          <p data-text="createToken"></p>
+          <ul>
+            <li><code>read:jira-user</code></li>
+            <li><code>read:jira-work</code></li>
+          </ul>
+          <p><a href="https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/" target="_blank" rel="noopener noreferrer" data-text="tokenDocs"></a></p>
+        </section>
+      </details>
+    </div>
+    <div>
+      <label><span data-text="cloudId"></span> <input name="cloudId" autocomplete="off" required></label>
+      <details>
+        <summary data-text="cloudIdHow"></summary>
+        <section>
+          <p data-text="cloudIdCopy"></p>
+          <p><code>https://your-site.atlassian.net/_edge/tenant_info</code></p>
+        </section>
+      </details>
+    </div>
+    <button data-text="save"></button>
+    <p data-text="privacy"></p>
+    <p><a href="?demo" data-text="demo"></a></p>
+  </form>
+  <div id="overview" hidden>
+    <main id="board"></main>
+    <div class="legend">
+      <span><svg class="priority priority-1"><use href="#priority-1"/></svg>Highest</span>
+      <span><svg class="priority priority-2"><use href="#priority-2"/></svg>High</span>
+      <span><svg class="priority priority-3"><use href="#priority-3"/></svg>Medium</span>
+      <span><svg class="priority priority-4"><use href="#priority-4"/></svg>Low</span>
+      <span><svg class="priority priority-5"><use href="#priority-5"/></svg>Lowest</span>
+      <span><i class="chip">XX</i><span data-text="none"></span></span>
+      <span><i class="chip commented">XX</i><span data-text="commented"></span></span>
+    </div>
+  </div>
+  <footer><button id="leave" type="button" hidden></button></footer>
+</body>
+</html>

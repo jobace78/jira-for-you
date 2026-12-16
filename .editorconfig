@@ -1,0 +1,23 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = false
+
+[*.sh]
+indent_size = 2
+
+[{*.yaml,*.yml}]
+indent_size = 2
+
+[Dockerfile]
+indent_size = 2
+
+### DO NOT MODIFY ABOVE THIS LINE ###
+
+[{*.css,*.html,*.js}]
+indent_size = 2
